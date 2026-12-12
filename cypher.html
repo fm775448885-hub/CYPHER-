@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYPHER - By Amir Al-Fahidi</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial}
+body{background:#050a0f;color:#e6f7ff;margin:0;padding:14px;transition:0.3s}
+body.light{background:#f2f2f2;color:#111}
+body.light .card{background:#fff;border-color:#ddd;color:#111}
+body.light .result,body.light input,body.light select,body.light textarea{background:#eee;color:#111;border-color:#ccc}
+h1{text-align:center;color:#00e5ff;margin:5px 0}
+.sub{text-align:center;color:#9beeff;margin:0 0 15px;font-size:13px}
+.card{background:#0a1622;border:1px solid #00e5ff33;border-radius:16px;padding:14px;margin-bottom:13px}
+.card h2{margin:0 0 10px;color:#00e5ff;font-size:17px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #1e3a4d;background:#071019;color:#fff;outline:none;margin-bottom:9px;font-size:15px}
+button{width:100%;padding:12px;border:none;border-radius:10px;background:#00e5ff;color:#000;font-weight:bold;font-size:16px;cursor:pointer;margin-bottom:6px}
+button.green{background:#00ff88}button.yellow{background:#ffcc00}button.orange{background:#ff8800;color:#fff}button.purple{background:#a855f7;color:#fff}
+.result{margin-top:8px;background:#071019;border:1px solid #1e3a4d;border-radius:10px;padding:10px;white-space:pre-wrap;word-break:break-all;line-height:1.8;font-size:14px}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.g{background:#00ff88;color:#000}.r{background:#ff3b3b;color:#fff}.y{background:#ffcc00;color:#000}
+.qr{display:block;margin:10px auto;max-width:200px;background:#fff;padding:8px;border-radius:10px}
+.small{font-size:12px;color:#8aa8b8;text-align:center;margin-top:15px;line-height:1.8}
+</style>
+</head>
+<body>
+<h1>🛡️ CYPHER</h1>
+<p class="sub">v11 - By Amir Al-Fahidi | Sana'a - Yemen</p>
+<button class="purple" onclick="toggleMode()">🌙 / ☀️ تبديل الوضع الليلي والفاتح</button>
+
+<div class="card"><h2>1. فحص الرابط - آمن ولا مزور؟</h2>
+<input id="linkInput" placeholder="الصق الرابط هنا">
+<button onclick="checkLink()">افحص الرابط الآن</button>
+<div id="linkResult" class="result">النتيجة بتطلع هنا...</div></div>
+
+<div class="card"><h2>2. فحص قوة كلمة السر</h2>
+<input id="passInput" type="text" placeholder="اكتب كلمة السر">
+<button onclick="checkPass()">افحص القوة</button>
+<div id="passResult" class="result">اكتب كلمة سر...</div></div>
+
+<div class="card"><h2>3. هل كلمة سرك مسربة؟</h2>
+<input id="leakInput" type="password" placeholder="اكتب كلمة السر">
+<button onclick="checkLeak()">افحص التسريب - آمن 100%</button>
+<div id="leakResult" class="result">ما نرسل كلمة سرك كاملة، نرسل أول 5 حروف مشفرة فقط...</div></div>
+
+<div class="card"><h2>4. مولد كلمات سر قوية</h2>
+<select id="passLen"><option value="8">8 أحرف</option><option value="12" selected>12 حرف - الأفضل</option><option value="16">16 حرف</option><option value="20">20 حرف</option></select>
+<button onclick="genPass()">ولد لي كلمة سر</button>
+<div id="genResult" class="result">اضغط الزر...</div>
+<button class="green" onclick="copyGen()">نسخ كلمة السر</button></div>
+
+<div class="card"><h2>5. تشفير وفك تشفير النص</h2>
+<textarea id="encText" rows="2" placeholder="اكتب النص هنا"></textarea>
+<button onclick="doEncode()">تشفير Base64</button>
+<button class="yellow" onclick="doDecode()">فك التشفير</button>
+<div id="encResult" class="result">النتيجة هنا...</div></div>
+
+<div class="card"><h2>6. تحويل النص لـ SHA-256</h2>
+<input id="hashInput" placeholder="اكتب أي كلمة">
+<button onclick="makeHash()">حول لـ Hash</button>
+<div id="hashResult" class="result">النتيجة هنا...</div></div>
+
+<div class="card"><h2>7. تحويل أي رابط لـ QR</h2>
+<input id="qrInput" placeholder="الصق الرابط أو النص">
+<button onclick="makeQR()">سوي QR</button>
+<div id="qrResult" class="result" style="text-align:center">الـ QR بيطلع هنا...</div></div>
+
+<div class="card"><h2>8. معلومات IP حقك</h2>
+<button onclick="getIP()">اعرف IP حقي</button>
+<div id="ipResult" class="result">اضغط الزر...</div></div>
+
+<div class="card"><h2>9. فحص رقم الجوال</h2>
+<input id="phoneInput" placeholder="مثال: 777123456">
+<button onclick="checkPhone()">افحص الرقم</button>
+<div id="phoneResult" class="result">النتيجة هنا...</div></div>
+
+<div class="card"><h2>10. فحص سرعة النت</h2>
+<button onclick="speedTest()">افحص سرعتي</button>
+<div id="speedResult" class="result">اضغط وانتظر 3 ثواني...</div></div>
+
+<div class="card"><h2>11. محول العملات</h2>
+<input id="moneyInput" type="number" value="1" placeholder="المبلغ بالدولار">
+<button onclick="convertMoney()">حول الآن</button>
+<div id="moneyResult" class="result">اكتب المبلغ بالدولار...</div></div>
+
+<div class="card"><h2>12. حاسبة العمر بالضبط</h2>
+<input id="birthInput" type="date">
+<button onclick="calcAge()">احسب عمري</button>
+<div id="ageResult" class="result">اختر تاريخ ميلادك...</div></div>
+
+<div class="card"><h2>13. مولد أسماء مستخدمين فخمة - جديد</h2>
+<input id="userBase" placeholder="اكتب اسمك مثلا: amir">
+<button onclick="genUser()">ولد لي أسماء</button>
+<div id="userResult" class="result">اضغط الزر...</div></div>
+
+<div class="card"><h2>14. QR للواي فاي - جديد</h2>
+<input id="wifiName" placeholder="اسم الشبكة WiFi">
+<input id="wifiPass" placeholder="كلمة سر الواي فاي">
+<button onclick="makeWifiQR()">سوي QR للواي فاي</button>
+<div id="wifiResult" class="result" style="text-align:center">الـ QR بيطلع هنا، أي واحد يمسحه يتصل على طول</div></div>
+
+<div class="card"><h2>15. شفرة مورس - جديد</h2>
+<input id="morseInput" placeholder="اكتب كلمة انجليزية مثلا: amir">
+<button onclick="toMorse()">حول لمورس</button>
+<button class="yellow" onclick="fromMorse()">حول من مورس لنص</button>
+<div id="morseResult" class="result">النتيجة هنا...</div></div>
+
+<div class="card"><h2>16. معلومات جهازك - جديد</h2>
+<button onclick="deviceInfo()">اعرف معلومات جهازي</button>
+<div id="deviceResult" class="result">اضغط الزر...</div></div>
+
+<div class="card"><h2>17. مذكرة سرية - جديد</h2>
+<textarea id="noteText" rows="3" placeholder="اكتب ملاحظتك هنا... تنحفظ في جوالك فقط"></textarea>
+<button onclick="saveNote()">حفظ الملاحظة</button>
+<button class="orange" onclick="clearNote()">مسح الملاحظة</button>
+<div id="noteResult" class="result">ما فيه ملاحظة محفوظة</div></div>
+
+<p class="small">CYPHER v11 - أداة حماية وأمان - للاستخدام الآمن فقط<br>صُنع في اليمن 🇾🇪 By Amir Al-Fahidi</p>
+
+<script>
+let lastGen="";
+function toggleMode(){document.body.classList.toggle('light');}
+function checkLink(){
+let v=document.getElementById('linkInput').value.trim();
+let r=document.getElementById('linkResult');
+if(!v){r.innerHTML="❌ الصق رابط أولاً";return;}
+let low=v.toLowerCase();let score=100;let reasons=[];
+if(!v.startsWith('https://')){score-=30;reasons.push("⚠️ ما فيه https - غير آمن");}
+if(low.includes('faceb00k')||low.includes('facbook')||low.includes('login-')||low.includes('verify-account')){score-=50;reasons.push("🚨 اسم مشبوه يشبه موقع مشهور");}
+if((v.match(/\./g)||[]).length>3){score-=20;reasons.push("⚠️ نقاط كثيرة - ممكن مزور");}
+if(low.includes('.tk')||low.includes('.ml')||low.includes('serveo')||low.includes('ngrok')){score-=30;reasons.push("⚠️ دومين مجاني مؤقت - انتبه");}
+if(low.includes('bit.ly')||low.includes('tinyurl')){score-=15;reasons.push("⚠️ رابط مختصر - مخفي");}
+let cls=score>=80?'g':score>=50?'y':'r';
+let txt=score>=80?'آمن':score>=50?'مشكوك فيه':'خطير - لا تفتحه';
+r.innerHTML='<span class="badge '+cls+'">'+txt+' '+score+'%</span><br><br>الرابط: '+v+'<br><br>'+reasons.join('<br>')+(reasons.length===0?'<br>✅ الرابط يبدو نظيف':'');
+}
+function checkPass(){
+let v=document.getElementById('passInput').value;let r=document.getElementById('passResult');
+if(!v){r.innerHTML="اكتب كلمة سر أولاً";return;}
+let s=0;if(v.length>=8)s+=25;if(v.length>=12)s+=15;if(/[a-z]/.test(v))s+=15;if(/[A-Z]/.test(v))s+=15;if(/[0-9]/.test(v))s+=15;if(/[^A-Za-z0-9]/.test(v))s+=15;
+let t=s>=80?'قوية جداً 💪':s>=60?'قوية ✅':s>=40?'متوسطة ⚠️':'ضعيفة جداً ❌';
+let c=s>=80?'g':s>=40?'y':'r';
+r.innerHTML='<span class="badge '+c+'">'+t+' - '+s+'%</span><br>الطول: '+v.length+' حرف';
+}
+async function sha1Hex(str){
+let buf=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(str));
+return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+async function checkLeak(){
+let v=document.getElementById('leakInput').value;let r=document.getElementById('leakResult');
+if(!v){r.innerHTML="اكتب كلمة السر أولاً";return;}
+r.innerHTML="⏳ جاري الفحص بشكل آمن...";
+try{
+let hash=await sha1Hex(v);let prefix=hash.slice(0,5);let suffix=hash.slice(5);
+let res=await fetch('https://api.pwnedpasswords.com/range/'+prefix);
+let text=await res.text();let found=0;
+text.split('\n').forEach(line=>{let parts=line.split(':');if(parts[0].trim()===suffix) found=parseInt(parts[1]);});
+if(found>0) r.innerHTML='🚨 <b>مسربة!</b><br>هذه الكلمة ظهرت '+found.toLocaleString()+' مرة في التسريبات<br>غيرها فوراً!';
+else r.innerHTML='✅ <b>ممتاز!</b><br>هذه الكلمة لم تظهر في أي تسريب معروف';
+}catch(e){r.innerHTML="⚠️ ما قدرنا نفحص الآن - تأكد من النت وحاول مرة ثانية";}
+}
+function genPass(){
+let len=parseInt(document.getElementById('passLen').value);
+let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+let out="";let arr=new Uint32Array(len);crypto.getRandomValues(arr);
+for(let i=0;i<len;i++){out+=chars[arr[i]%chars.length];}
+lastGen=out;document.getElementById('genResult').innerHTML="🔑 كلمة السر الجديدة:<br><b style='font-size:18px'>"+out+"</b>";
+}
+function copyGen(){
+if(!lastGen){alert("ولد كلمة سر أولاً");return;}
+navigator.clipboard.writeText(lastGen).then(()=>{alert("تم النسخ ✅");});
+}
+function doEncode(){
+let v=document.getElementById('encText').value;
+if(!v){document.getElementById('encResult').innerHTML="اكتب نص أولاً";return;}
+try{document.getElementById('encResult').innerHTML="المشفر:<br>"+btoa(unescape(encodeURIComponent(v)));}
+catch(e){document.getElementById('encResult').innerHTML="خطأ في التشفير";}
+}
+function doDecode(){
+let v=document.getElementById('encText').value;
+if(!v){document.getElementById('encResult').innerHTML="الصق النص المشفر أولاً";return;}
+try{document.getElementById('encResult').innerHTML="النص الأصلي:<br>"+decodeURIComponent(escape(atob(v)));}
+catch(e){document.getElementById('encResult').innerHTML="❌ هذا النص مو مشفر صح";}
+}
+async function makeHash(){
+let v=document.getElementById('hashInput').value;
+if(!v){document.getElementById('hashResult').innerHTML="اكتب كلمة أولاً";return;}
+let buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+let hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+document.getElementById('hashResult').innerHTML="SHA-256:<br>"+hex;
+}
+function makeQR(){
+let v=document.getElementById('qrInput').value.trim();
+if(!v){document.getElementById('qrResult').innerHTML="اكتب رابط أو نص أولاً";return;}
+document.getElementById('qrResult').innerHTML='<img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(v)+'" alt="QR"><br>امسح الكود بالكاميرا';
+}
+async function getIP(){
+let r=document.getElementById('ipResult');r.innerHTML="⏳ جاري جلب معلوماتك...";
+try{
+let res=await fetch('https://ipapi.co/json/');let d=await res.json();
+r.innerHTML="🌍 IP حقك: "+d.ip+"<br>🏳️ الدولة: "+d.country_name+"<br>🏙️ المدينة: "+d.city+"<br>📡 شركة النت: "+d.org+"<br>🕐 المنطقة: "+d.timezone;
+}catch(e){r.innerHTML="⚠️ ما قدرنا نجيب IP - تأكد من النت";}
+}
+function checkPhone(){
+let v=document.getElementById('phoneInput').value.replace(/[^0-9]/g,'');let r=document.getElementById('phoneResult');
+if(v.length<9){r.innerHTML="❌ اكتب رقم صحيح 9 أرقام";return;}
+let start=v.slice(0,3);let map={'77':'يمن موبايل - اليمن 🇾🇪','73':'سبأفون - اليمن 🇾🇪','71':'يو - اليمن 🇾🇪','70':'يمن موبايل - اليمن 🇾🇪','50':'STC - السعودية 🇸🇦','55':'STC - السعودية 🇸🇦','53':'STC - السعودية 🇸🇦','56':'موبايلي - السعودية 🇸🇦'};
+let comp=map[start]||'رقم غير معروف - ممكن دولة ثانية';
+r.innerHTML="📱 الرقم: "+v+"<br>🏢 الشركة: "+comp+"<br>✅ الرقم شكله صحيح";
+}
+function speedTest(){
+let r=document.getElementById('speedResult');r.innerHTML="⏳ جاري قياس السرعة... انتظر 3 ثواني";
+let start=Date.now();let img=new Image();
+img.onload=()=>{let t=(Date.now()-start)/1000;let speed=(500/t).toFixed(1);r.innerHTML="⚡ سرعتك التقريبية: "+speed+" KB/s<br>الوقت: "+t.toFixed(2)+" ثانية<br>ملاحظة: قياس تقريبي";};
+img.onerror=()=>{r.innerHTML="⚠️ ما قدرنا نقيس - تأكد من النت";};
+img.src="https://picsum.photos/500/500?random="+Date.now();
+}
+function convertMoney(){
+let v=parseFloat(document.getElementById('moneyInput').value)||0;let r=document.getElementById('moneyResult');
+let yer=v*535;let sar=v*3.75;let egp=v*48;
+r.innerHTML="💵 "+v+" دولار =<br>🇾🇪 "+yer.toLocaleString()+" ريال يمني<br>🇸🇦 "+sar.toLocaleString()+" ريال سعودي<br>🇪🇬 "+egp.toLocaleString()+" جنيه مصري<br><br>الأسعار تقريبية";
+}
+function calcAge(){
+let v=document.getElementById('birthInput').value;let r=document.getElementById('ageResult');
+if(!v){r.innerHTML="اختر تاريخ ميلادك أولاً";return;}
+let birth=new Date(v);let now=new Date();let years=now.getFullYear()-birth.getFullYear();
+let months=now.getMonth()-birth.getMonth();let days=now.getDate()-birth.getDate();
+if(days<0){months--;days+=30;}if(months<0){years--;months+=12;}
+let totalDays=Math.floor((now-birth)/(1000*60*60*24));
+r.innerHTML="🎂 عمرك: "+years+" سنة و "+months+" شهر و "+days+" يوم<br>📅 مجموع الأيام: "+totalDays.toLocaleString()+" يوم";
+}
+function genUser(){
+let base=document.getElementById('userBase').value.trim()||"amir";
+base=base.toLowerCase().replace(/[^a-z0-9]/g,'');
+let suffix=["_ghost","_x","_cypher","_official","_7","_77","_zero","_king"];
+let out=[];
+for(let i=0;i<5;i++){out.push(base+suffix[Math.floor(Math.random()*suffix.length)]+Math.floor(Math.random()*99));}
+document.getElementById('userResult').innerHTML="🔥 أسماء مقترحة:<br>"+out.join("<br>");
+}
+function makeWifiQR(){
+let n=document.getElementById('wifiName').value.trim();
+let p=document.getElementById('wifiPass').value.trim();
+if(!n||!p){document.getElementById('wifiResult').innerHTML="اكتب اسم الشبكة وكلمة السر أولاً";return;}
+let wifi="WIFI:T:WPA;S:"+n+";P:"+p+";;";
+document.getElementById('wifiResult').innerHTML='<img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(wifi)+'" alt="QR"><br>الشبكة: '+n+'<br>امسح الكود ويتصل على طول';
+}
+let morseMap={a:".-",b:"-...",c:"-.-.",d:"-..",e:".",f:"..-.",g:"--.",h:"....",i:"..",j:".---",k:"-.-",l:".-..",m:"--",n:"-.",o:"---",p:".--.",q:"--.-",r:".-.",s:"...",t:"-",u:"..-",v:"...-",w:".--",x:"-..-",y:"-.--",z:"--..",0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----."};
+function toMorse(){
+let v=document.getElementById('morseInput').value.toLowerCase();
+if(!v){document.getElementById('morseResult').innerHTML="اكتب كلمة انجليزية أولاً";return;}
+let out=v.split("").map(ch=>morseMap[ch]||"/").join(" ");
+document.getElementById('morseResult').innerHTML="مورس:<br><b>"+out+"</b>";
+}
+function fromMorse(){
+let v=document.getElementById('morseInput').value.trim();
+if(!v){document.getElementById('morseResult').innerHTML="اكتب كود مورس أولاً";return;}
+let rev={};for(let k in morseMap) rev[morseMap[k]]=k;
+let out=v.split(" ").map(c=>rev[c]||" ").join("");
+document.getElementById('morseResult').innerHTML="النص:<br><b>"+out+"</b>";
+}
+async function deviceInfo(){
+let r=document.getElementById('deviceResult');
+let info="📱 جهازك: "+navigator.userAgent+"<br>🌐 اللغة: "+navigator.language+"<br>📐 الشاشة: "+screen.width+" x "+screen.height+"<br>📶 النت: "+(navigator.onLine?"متصل ✅":"غير متصل ❌")+"<br>💻 المعالج: "+(navigator.hardwareConcurrency||"غير معروف")+" أنوية";
+try{
+if(navigator.getBattery){let b=await navigator.getBattery();info+="<br>🔋 البطارية: "+Math.round(b.level*100)+"% "+(b.charging?"- يشحن ⚡":"- ما يشحن");}
+}catch(e){}
+r.innerHTML=info;
+}
+function loadNote(){
+let saved=localStorage.getItem('cypher_note')||"";
+if(saved){document.getElementById('noteText').value=saved;document.getElementById('noteResult').innerHTML="📝 ملاحظة محفوظة:<br>"+saved;}
+}
+function saveNote(){
+let v=document.getElementById('noteText').value;
+if(!v){alert("اكتب ملاحظة أولاً");return;}
+localStorage.setItem('cypher_note',v);
+document.getElementById('noteResult').innerHTML="✅ تم الحفظ في جوالك فقط<br>"+v;
+}
+function clearNote(){
+localStorage.removeItem('cypher_note');
+document.getElementById('noteText').value="";
+document.getElementById('noteResult').innerHTML="تم المسح";
+}
+loadNote();
+</script>
+</body>
+</html>
